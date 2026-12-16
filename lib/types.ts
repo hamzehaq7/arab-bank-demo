@@ -26,6 +26,7 @@ export interface ApplicantData {
     id: string;
     name: string;
     type: string;
+    meta?: string;
     status: string;
   }>;
 }

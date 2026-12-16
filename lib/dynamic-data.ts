@@ -54,7 +54,7 @@ export function generateDynamicApplicant() {
   const netProfit = Math.round(revenue * profitMargin);
   const totalDebt = randomInt(50000, 400000);
   const debtRatio = totalDebt / revenue;
-  const requestedCredit = randomInt(200000, 1000000);
+  const requestedCredit = randomInt(40, 200) * 5000;
   const existingCreditLines = randomInt(0, 200000);
   const tradeReferencesCount = randomInt(2, 5);
   const regions = ["Jordan", "UAE", "KSA", "Egypt", "Qatar"];
@@ -73,10 +73,8 @@ export function generateDynamicApplicant() {
   // Generate application ID
   const applicationId = `AB-${new Date().getFullYear()}-${Math.random().toString(36).substr(2, 6).toUpperCase()}`;
 
-  // Generate timestamps (use current year, not future)
-  const currentYear = new Date().getFullYear();
-  const submittedAt = new Date(currentYear, Math.floor(Math.random() * 12), Math.floor(Math.random() * 28) + 1);
-  const processedAt = new Date(submittedAt.getTime() + Math.floor(Math.random() * 30 + 5) * 60 * 1000); // 5-35 minutes later
+  const submittedAt = new Date();
+  const processedAt = submittedAt;
 
   return {
     applicationId,
@@ -113,48 +111,56 @@ export function generateDynamicApplicant() {
         id: "commercial-registration",
         name: "Commercial Registration",
         type: "PDF",
+        meta: "2 pages · 410 KB",
         status: "Valid",
       },
       {
         id: "financial-statements",
         name: "Financial Statements 2023-2024",
         type: "PDF",
+        meta: "14 pages · 2.1 MB",
         status: "Valid",
       },
       {
         id: "tax-return",
         name: "Income Tax Return 2024",
         type: "PDF",
+        meta: "6 pages · 880 KB",
         status: "Valid",
       },
       {
         id: "bank-statement",
         name: "Bank Statement (6 months)",
         type: "PDF",
+        meta: "9 pages · 1.4 MB",
         status: "Valid",
       },
       {
         id: "trade-invoice",
         name: "Trade Invoices Q4 2024",
         type: "PDF",
+        meta: "4 pages · 620 KB",
         status: "Valid",
       },
       {
         id: "business-plan",
         name: "Business Plan",
         type: "PDF",
+        meta: "22 pages · 3.6 MB",
         status: "Valid",
       },
       {
         id: "trade-reference",
         name: "Trade Reference Letter",
         type: "PDF",
+        meta: "1 page · 190 KB",
         status: "Valid",
       },
       {
         id: "id-document",
         name: "ID Document",
         type: "Image",
+        meta: "JPG · 1.1 MB",
         status: "Valid",
       },
     ],
