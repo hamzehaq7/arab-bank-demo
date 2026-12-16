@@ -146,7 +146,7 @@ export default function ProcessingPage() {
           icon: "📝",
           details: `Computing weighted risk score with confidence interval`,
           extractedData: `Risk Score: ${risk.score} (${risk.confidenceMin}-${risk.confidenceMax}) | Category: ${risk.riskCategory} | Recommendation: ${risk.recommendation}`,
-          reasoning: `Weighted risk scoring applied: Years in Business (${risk.factors.yearsInBusiness.weight * 100}%), Profit Margin (${risk.factors.profitMargin.weight * 100}%), Debt Ratio (${risk.factors.debtRatio.weight * 100}%), Payment History (${risk.factors.paymentHistory.weight * 100}%), Trade References (${risk.factors.tradeReferences.weight * 100}%). Final score: ${risk.score}/100 with ±${risk.confidenceInterval}% confidence interval.`,
+          reasoning: `Weighted risk scoring applied: Years in Business (${risk.factors.yearsInBusiness.weight * 100}%), Profit Margin (${risk.factors.profitMargin.weight * 100}%), Debt Ratio (${risk.factors.debtRatio.weight * 100}%), Payment History (${risk.factors.paymentHistory.weight * 100}%), Trade References (${risk.factors.tradeReferences.weight * 100}%). Final score: ${risk.score}/100 with ±${(risk.confidenceMax - risk.confidenceMin) / 2}% confidence interval.`,
         },
       ];
 
