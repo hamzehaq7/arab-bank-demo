@@ -13,6 +13,7 @@ import TradeReference from "@/components/documents/TradeReference";
 import JordanID from "@/components/documents/JordanID";
 import { generateDynamicApplicant } from "@/lib/dynamic-data";
 import { DocumentIcon, ChevronRightIcon } from "@/components/Icons";
+import FallingStickers from "@/components/FallingStickers";
 
 export default function CreditForm() {
   const router = useRouter();
@@ -64,9 +65,9 @@ export default function CreditForm() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f5f5f5] py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#f5f5f5] py-12 px-4 sm:px-6 lg:px-8 relative z-10">
       <div className="max-w-3xl mx-auto">
-        <div className="text-center mb-12">
+        <div className="text-center mb-12 relative z-10">
           <h2 className="text-4xl font-bold text-[#1a1a1a] mb-3">
             Credit Application
           </h2>
@@ -80,7 +81,7 @@ export default function CreditForm() {
           )}
         </div>
 
-        <form onSubmit={handleSubmit} className="bg-white border border-[#e5e7eb] rounded-2xl p-10 shadow-lg">
+        <form onSubmit={handleSubmit} className="bg-white border border-[#e5e7eb] rounded-2xl p-10 shadow-lg relative z-10">
           <div className="grid grid-cols-1 gap-6">
             {/* Document Uploads */}
             <div>
@@ -96,7 +97,7 @@ export default function CreditForm() {
                     key={index}
                     type="button"
                     onClick={() => setSelectedDoc(doc.id)}
-                    className="relative flex flex-col items-center justify-center p-8 bg-[#f9fafb] rounded-xl hover:bg-[#f3f4f6] transition-all duration-200 cursor-pointer border-2 border-dashed border-[#d1d5db] hover:border-ab-primary/50 group min-h-[140px]"
+                    className="relative flex flex-col items-center justify-center p-8 bg-[#f9fafb] rounded-xl hover:bg-[#f3f4f6] transition-all duration-200 cursor-pointer border-2 border-dashed border-[#d1d5db] hover:border-ab-primary/50 group min-h-[140px] z-10"
                   >
                     <div className="p-3 bg-white rounded-lg group-hover:bg-ab-primary/10 transition-colors mb-3 shadow-sm">
                       <DocumentIcon className="text-ab-gray group-hover:text-ab-primary transition-colors w-8 h-8" />
@@ -140,6 +141,9 @@ export default function CreditForm() {
         }
         documentContent={selectedDoc ? getDocumentComponent(selectedDoc) : null}
       />
+
+      {/* Falling Stickers - Only on homepage */}
+      <FallingStickers />
     </div>
   );
 }

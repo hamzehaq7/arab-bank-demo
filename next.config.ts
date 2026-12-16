@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: 'export',
+  basePath: '/arab-bank-demo',
+  assetPrefix: '/arab-bank-demo',
   images: {
     unoptimized: true,
   },

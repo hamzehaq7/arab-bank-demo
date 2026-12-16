@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { calculateRiskScore, type RiskAssessment } from "@/lib/dynamic-data";
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon, BotIcon, FileTextIcon, ClockIcon } from "@/components/Icons";
+import FallingStickers from "@/components/FallingStickers";
 
 export interface PipelineStep {
   id: string;
@@ -211,9 +212,9 @@ export default function ProcessingPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f5f5f5] py-12 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
+    <div className="min-h-screen bg-[#f5f5f5] py-12 px-4 sm:px-6 lg:px-8 flex items-center justify-center relative z-10">
       <div className="max-w-5xl w-full">
-        <div className="text-center mb-10">
+        <div className="text-center mb-10 relative z-10">
           <h2 className="text-4xl font-bold text-[#1a1a1a] mb-3">
             Processing Application
           </h2>
@@ -223,8 +224,8 @@ export default function ProcessingPage() {
         </div>
 
         {/* View Toggle */}
-        <div className="flex justify-center mb-8">
-          <div className="bg-white border border-[#e5e7eb] rounded-xl p-1 inline-flex shadow-sm">
+        <div className="flex justify-center mb-8 relative z-10">
+          <div className="bg-white border border-[#e5e7eb] rounded-xl p-1 inline-flex shadow-sm relative z-10">
             <button
               onClick={() => setViewMode("cards")}
               className={`px-6 py-2 rounded-lg text-sm font-medium transition-all ${
@@ -248,7 +249,7 @@ export default function ProcessingPage() {
           </div>
         </div>
 
-        <div className="bg-white border border-[#e5e7eb] rounded-2xl p-8 shadow-lg">
+        <div className="bg-white border border-[#e5e7eb] rounded-2xl p-8 shadow-lg relative z-10">
           {/* Progress Bar */}
           <div className="mb-8">
             <div className="flex justify-between text-sm text-ab-gray mb-3">
@@ -378,6 +379,9 @@ export default function ProcessingPage() {
             </div>
           </div> */}
         </div>
+
+        {/* Falling Stickers */}
+        <FallingStickers />
       </div>
     </div>
   );

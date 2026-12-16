@@ -5,10 +5,12 @@ import { useRouter } from "next/navigation";
 import { BarChart3Icon, TrendingUpIcon, CheckIcon, XIcon, AlertTriangleIcon } from "@/components/Icons";
 import { formatTimestamp } from "@/lib/formatters";
 import { formatCurrencyNoDecimals } from "@/lib/formatters";
+import FallingStickers from "@/components/FallingStickers";
 
 export default function PortfolioPage() {
   const router = useRouter();
   const [applications, setApplications] = useState<any[]>([]);
+  const [lastUpdated, setLastUpdated] = useState<string>("");
 
   const sectors = ["Technology", "Manufacturing", "Retail", "Healthcare", "Construction", "Services"];
   const statuses = ["APPROVED", "APPROVED", "APPROVED", "REVIEW", "REJECTED"];
@@ -26,6 +28,7 @@ export default function PortfolioPage() {
     }));
     
     setApplications(generatedApps);
+    setLastUpdated(formatTimestamp(new Date()));
   }, []);
 
   const stats = {
@@ -44,10 +47,10 @@ export default function PortfolioPage() {
   const approvalRate = stats.total > 0 ? Math.round((stats.approved / stats.total) * 100) : 0;
 
   return (
-    <div className="min-h-screen bg-[#f5f5f5] py-10 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#f5f5f5] py-10 px-4 sm:px-6 lg:px-8 relative z-10">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="mb-10">
+        <div className="mb-10 relative z-10">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-4xl font-bold text-[#1a1a1a] mb-2">
@@ -57,12 +60,12 @@ export default function PortfolioPage() {
                 AI-powered credit application analysis overview
               </p>
               <p className="text-sm text-gray-500">
-                Last updated: {formatTimestamp(new Date())}
+                Last updated: {lastUpdated}
               </p>
             </div>
             <button
               onClick={() => router.push("/")}
-              className="px-5 py-2.5 bg-white border border-[#e5e7eb] rounded-xl text-sm font-medium text-[#1a1a1a] hover:bg-[#f9fafb] transition-all duration-200 shadow-sm"
+              className="px-5 py-2.5 bg-white border border-[#e5e7eb] rounded-xl text-sm font-medium text-[#1a1a1a] hover:bg-[#f9fafb] transition-all duration-200 shadow-sm relative z-10"
             >
               New Application
             </button>
@@ -71,14 +74,14 @@ export default function PortfolioPage() {
 
         {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
-          <div className="bg-white border border-[#e5e7eb] rounded-2xl p-6 shadow-lg">
+          <div className="bg-white border border-[#e5e7eb] rounded-2xl p-6 shadow-lg relative z-10">
             <div className="flex items-center gap-3 mb-2">
               <BarChart3Icon className="w-5 h-5 text-[#0052ff]" />
               <span className="text-sm text-gray-500">Total Applications</span>
             </div>
             <p className="text-3xl font-bold text-[#1a1a1a]">{stats.total}</p>
           </div>
-          <div className="bg-white border border-[#e5e7eb] rounded-2xl p-6 shadow-lg">
+          <div className="bg-white border border-[#e5e7eb] rounded-2xl p-6 shadow-lg relative z-10">
             <div className="flex items-center gap-3 mb-2">
               <CheckIcon className="w-5 h-5 text-green-600" />
               <span className="text-sm text-gray-500">Approved</span>
@@ -86,21 +89,21 @@ export default function PortfolioPage() {
             <p className="text-3xl font-bold text-green-600">{stats.approved}</p>
             <p className="text-xs text-gray-500 mt-1">{approvalRate}% approval rate</p>
           </div>
-          <div className="bg-white border border-[#e5e7eb] rounded-2xl p-6 shadow-lg">
+          <div className="bg-white border border-[#e5e7eb] rounded-2xl p-6 shadow-lg relative z-10">
             <div className="flex items-center gap-3 mb-2">
               <AlertTriangleIcon className="w-5 h-5 text-yellow-600" />
               <span className="text-sm text-gray-500">Under Review</span>
             </div>
             <p className="text-3xl font-bold text-yellow-600">{stats.review}</p>
           </div>
-          <div className="bg-white border border-[#e5e7eb] rounded-2xl p-6 shadow-lg">
+          <div className="bg-white border border-[#e5e7eb] rounded-2xl p-6 shadow-lg relative z-10">
             <div className="flex items-center gap-3 mb-2">
               <XIcon className="w-5 h-5 text-red-600" />
               <span className="text-sm text-gray-500">Rejected</span>
             </div>
             <p className="text-3xl font-bold text-red-600">{stats.rejected}</p>
           </div>
-          <div className="bg-white border border-[#e5e7eb] rounded-2xl p-6 shadow-lg">
+          <div className="bg-white border border-[#e5e7eb] rounded-2xl p-6 shadow-lg relative z-10">
             <div className="flex items-center gap-3 mb-2">
               <TrendingUpIcon className="w-5 h-5 text-[#0052ff]" />
               <span className="text-sm text-gray-500">Avg Score</span>
@@ -112,7 +115,7 @@ export default function PortfolioPage() {
         {/* Charts Row */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
           {/* Approval Rate by Sector */}
-          <div className="bg-white border border-[#e5e7eb] rounded-2xl p-6 shadow-lg">
+          <div className="bg-white border border-[#e5e7eb] rounded-2xl p-6 shadow-lg relative z-10">
             <h3 className="text-lg font-semibold text-[#1a1a1a] mb-6">Applications by Sector</h3>
             <div className="space-y-4">
               {Object.entries(sectorData).map(([sector, count]) => {
@@ -136,7 +139,7 @@ export default function PortfolioPage() {
           </div>
 
           {/* Risk Score Distribution */}
-          <div className="bg-white border border-[#e5e7eb] rounded-2xl p-6 shadow-lg">
+          <div className="bg-white border border-[#e5e7eb] rounded-2xl p-6 shadow-lg relative z-10">
             <h3 className="text-lg font-semibold text-[#1a1a1a] mb-6">Risk Score Distribution</h3>
             <div className="space-y-4">
               {[
@@ -235,6 +238,9 @@ export default function PortfolioPage() {
             </table>
           </div>
         </div>
+
+        {/* Falling Stickers */}
+        <FallingStickers />
       </div>
     </div>
   );

@@ -6,19 +6,25 @@ import { type RiskAssessment } from "@/lib/dynamic-data";
 import { CheckIcon, FileTextIcon, TrendingUpIcon, AlertTriangleIcon, XIcon } from "@/components/Icons";
 import { formatTimestamp } from "@/lib/formatters";
 import { formatCurrency, formatCurrencyNoDecimals } from "@/lib/formatters";
+import FallingStickers from "@/components/FallingStickers";
 
 export default function ResultsPage() {
   const router = useRouter();
   const [language, setLanguage] = useState<"en" | "ar">("en");
   const [applicant, setApplicant] = useState<any>(null);
   const [riskAssessment, setRiskAssessment] = useState<RiskAssessment | null>(null);
+  const [submittedTimestamp, setSubmittedTimestamp] = useState<string>("");
+  const [processedTimestamp, setProcessedTimestamp] = useState<string>("");
 
   useEffect(() => {
     const storedApplicant = localStorage.getItem('applicantData');
     const storedRisk = localStorage.getItem('riskAssessment');
     if (storedApplicant && storedRisk) {
-      setApplicant(JSON.parse(storedApplicant));
+      const applicantData = JSON.parse(storedApplicant);
+      setApplicant(applicantData);
       setRiskAssessment(JSON.parse(storedRisk));
+      setSubmittedTimestamp(formatTimestamp(new Date(applicantData.submittedAt)));
+      setProcessedTimestamp(formatTimestamp(new Date(applicantData.processedAt)));
     }
   }, []);
 
@@ -108,10 +114,10 @@ CONFIDENCE INTERVAL: ${riskAssessment.confidenceMin}-${riskAssessment.confidence
   };
 
   return (
-    <div className="min-h-screen bg-[#f5f5f5] py-10 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#f5f5f5] py-10 px-4 sm:px-6 lg:px-8 relative z-10">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="mb-10">
+        <div className="mb-10 relative z-10">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-4xl font-bold text-[#1a1a1a] mb-2">
@@ -123,14 +129,14 @@ CONFIDENCE INTERVAL: ${riskAssessment.confidenceMin}-${riskAssessment.confidence
               <div className="flex gap-4 text-sm text-gray-500">
                 <span>Application ID: {applicant.applicationId}</span>
                 <span>•</span>
-                <span>Submitted: {formatTimestamp(new Date(applicant.submittedAt))}</span>
+                <span>Submitted: {submittedTimestamp}</span>
                 <span>•</span>
-                <span>Processed: {formatTimestamp(new Date(applicant.processedAt))}</span>
+                <span>Processed: {processedTimestamp}</span>
               </div>
             </div>
             <button
               onClick={() => router.push("/")}
-              className="px-5 py-2.5 bg-white border border-[#e5e7eb] rounded-xl text-sm font-medium text-[#1a1a1a] hover:bg-[#f9fafb] transition-all duration-200 shadow-sm"
+              className="px-5 py-2.5 bg-white border border-[#e5e7eb] rounded-xl text-sm font-medium text-[#1a1a1a] hover:bg-[#f9fafb] transition-all duration-200 shadow-sm relative z-10"
             >
               New Application
             </button>
@@ -138,7 +144,7 @@ CONFIDENCE INTERVAL: ${riskAssessment.confidenceMin}-${riskAssessment.confidence
         </div>
 
         {/* Status Banner */}
-        <div className={`bg-${riskColor === 'green' ? 'green' : riskColor === 'yellow' ? 'yellow' : 'red'}-50 border-l-4 border-${riskColor === 'green' ? 'green' : riskColor === 'yellow' ? 'yellow' : 'red'}-500 border-y border-r border-${riskColor === 'green' ? 'green' : riskColor === 'yellow' ? 'yellow' : 'red'}-200 rounded-r-2xl p-8 mb-8`}>
+        <div className={`bg-${riskColor === 'green' ? 'green' : riskColor === 'yellow' ? 'yellow' : 'red'}-50 border-l-4 border-${riskColor === 'green' ? 'green' : riskColor === 'yellow' ? 'yellow' : 'red'}-500 border-y border-r border-${riskColor === 'green' ? 'green' : riskColor === 'yellow' ? 'yellow' : 'red'}-200 rounded-r-2xl p-8 mb-8 relative z-10`}>
           <div className="flex items-center gap-5">
             <div className="p-3 bg-${riskColor === 'green' ? 'green' : riskColor === 'yellow' ? 'yellow' : 'red'}-100 rounded-xl">
               {riskAssessment.recommendation === "APPROVE" ? (
@@ -159,9 +165,9 @@ CONFIDENCE INTERVAL: ${riskAssessment.confidenceMin}-${riskAssessment.confidence
         </div>
 
         {/* Dashboard Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 relative z-10">
           {/* Left Panel: Extracted Data */}
-          <div className="bg-white border border-[#e5e7eb] rounded-2xl p-6 shadow-lg">
+          <div className="bg-white border border-[#e5e7eb] rounded-2xl p-6 shadow-lg relative z-10">
             <h3 className="text-lg font-semibold text-[#1a1a1a] mb-6 flex items-center gap-2">
               <FileTextIcon className="w-5 h-5 text-[#0052ff]" />
               Extracted Data
@@ -212,7 +218,7 @@ CONFIDENCE INTERVAL: ${riskAssessment.confidenceMin}-${riskAssessment.confidence
           </div>
 
           {/* Center Panel: Risk Scoring */}
-          <div className="bg-white border border-[#e5e7eb] rounded-2xl p-6 shadow-lg">
+          <div className="bg-white border border-[#e5e7eb] rounded-2xl p-6 shadow-lg relative z-10">
             <h3 className="text-lg font-semibold text-[#1a1a1a] mb-6 flex items-center gap-2">
               <TrendingUpIcon className="w-5 h-5 text-[#0052ff]" />
               Weighted Risk Scoring
@@ -272,7 +278,7 @@ CONFIDENCE INTERVAL: ${riskAssessment.confidenceMin}-${riskAssessment.confidence
           </div>
 
           {/* Right Panel: Credit Terms */}
-          <div className="bg-white border border-[#e5e7eb] rounded-2xl p-6 shadow-lg">
+          <div className="bg-white border border-[#e5e7eb] rounded-2xl p-6 shadow-lg relative z-10">
             <h3 className="text-lg font-semibold text-[#1a1a1a] mb-6">
               Recommended Credit Terms
             </h3>
@@ -298,7 +304,7 @@ CONFIDENCE INTERVAL: ${riskAssessment.confidenceMin}-${riskAssessment.confidence
           </div>
 
           {/* Far Right Panel: Risk Memo */}
-          <div className="bg-white border border-[#e5e7eb] rounded-2xl p-6 shadow-lg">
+          <div className="bg-white border border-[#e5e7eb] rounded-2xl p-6 shadow-lg relative z-10">
             <div className="flex items-center justify-between mb-6">
               <h3 className="text-lg font-semibold text-[#1a1a1a]">
                 Risk Memo
@@ -438,7 +444,7 @@ CONFIDENCE INTERVAL: ${riskAssessment.confidenceMin}-${riskAssessment.confidence
         </div> */}
 
         {/* Action Buttons */}
-        <div className="mt-8 flex gap-4">
+        <div className="mt-8 flex gap-4 relative z-10">
           <button className="flex-1 bg-[#0052ff] hover:bg-[#003dc4] text-white font-semibold py-4 px-6 rounded-xl transition-all duration-200 shadow-md hover:shadow-lg hover:scale-[1.02] active:scale-[0.98]">
             Export Report
           </button>
@@ -446,6 +452,9 @@ CONFIDENCE INTERVAL: ${riskAssessment.confidenceMin}-${riskAssessment.confidence
             Schedule Review Meeting
           </button>
         </div>
+
+        {/* Falling Stickers */}
+        <FallingStickers />
       </div>
     </div>
   );
